@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "dependencies": [
+    "libwebp"
+  ],
+  "builtin-baseline": "966fbe9ab4b6d29ee0e79ced9061aef6be4a2205"
+}

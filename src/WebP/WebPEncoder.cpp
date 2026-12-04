@@ -11,9 +11,9 @@
 ////////////////////////////////////////////////////////////////////////
 
 #include "WebPEncoder.h"
-#include "encode.h"
-#include "mux_types.h"
-#include "mux.h"
+#include "webp/encode.h"
+#include "webp/mux_types.h"
+#include "webp/mux.h"
 #include "scoped.h"
 
 namespace

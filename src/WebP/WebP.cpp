@@ -11,7 +11,7 @@
 ////////////////////////////////////////////////////////////////////////
 
 #include "WebP.h"
-#include "decode.h"
+#include "webp/decode.h"
 
 DLLEXPORT int __stdcall GetLibWebPVersion()
 {

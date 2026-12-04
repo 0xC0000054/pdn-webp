@@ -12,12 +12,13 @@
 
 #pragma once
 
-#include "decode.h"
-#include "encode.h"
-#include "mux_types.h"
-#include "mux.h"
-#include "demux.h"
+#include "webp/encode.h"
+#include "webp/mux_types.h"
+#include "webp/mux.h"
+#include "webp/demux.h"
+#include <cstdint>
 #include <memory>
+#include <new>
 
 struct webp_mux_deleter
 {

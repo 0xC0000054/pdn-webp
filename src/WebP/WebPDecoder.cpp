@@ -11,9 +11,9 @@
 ////////////////////////////////////////////////////////////////////////
 
 #include "WebPDecoder.h"
-#include "mux_types.h"
-#include "demux.h"
-#include "decode.h"
+#include "webp/mux_types.h"
+#include "webp/demux.h"
+#include "webp/decode.h"
 #include "scoped.h"
 
 namespace
