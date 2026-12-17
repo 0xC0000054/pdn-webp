@@ -10,11 +10,10 @@
 //
 ////////////////////////////////////////////////////////////////////////
 
-using System;
 using System.Runtime.InteropServices;
 
 namespace WebPFileType.Interop
 {
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
-    internal delegate WebPStatus WebPWriteImage(IntPtr image, UIntPtr imageSize);
+    internal unsafe delegate WebPStatus WebPWriteImage(byte* image, nuint imageSize);
 }

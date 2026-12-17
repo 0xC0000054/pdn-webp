@@ -10,9 +10,9 @@
 //
 ////////////////////////////////////////////////////////////////////////
 
+using PaintDotNet;
 using System;
 using System.IO;
-using System.Runtime.InteropServices;
 
 namespace WebPFileType.Interop
 {
@@ -27,45 +27,31 @@ namespace WebPFileType.Interop
 
         public Exception? WriteException { get; private set; }
 
-        public WebPStatus WriteImageCallback(IntPtr image, UIntPtr imageSize)
+        public unsafe WebPStatus WriteImageCallback(byte* image, nuint imageSize)
         {
-            if (image == IntPtr.Zero)
+            if (image == null)
             {
                 return WebPStatus.InvalidParameter;
             }
 
-            if (imageSize == UIntPtr.Zero)
+            if (imageSize == 0)
             {
                 // Ignore zero-length images.
                 return WebPStatus.Ok;
             }
 
-            // 81920 is the largest multiple of 4096 that is below the large object heap threshold.
-            const int MaxBufferSize = 81920;
-
             try
             {
-                long size = checked((long)imageSize.ToUInt64());
-
-                int bufferSize = (int)Math.Min(size, MaxBufferSize);
-
-                byte[] streamBuffer = new byte[bufferSize];
-
-                output.SetLength(size);
-
-                long offset = 0;
-                long remaining = size;
-
-                while (remaining > 0)
+                if (imageSize <= int.MaxValue)
                 {
-                    int copySize = (int)Math.Min(MaxBufferSize, remaining);
-
-                    Marshal.Copy(new IntPtr(image.ToInt64() + offset), streamBuffer, 0, copySize);
-
-                    output.Write(streamBuffer, 0, copySize);
-
-                    offset += copySize;
-                    remaining -= copySize;
+                    output.Write(new ReadOnlySpan<byte>(image, (int)imageSize));
+                }
+                else
+                {
+                    foreach (var span in new ReadOnlySpanChunkEnumerable<byte>(image, imageSize))
+                    {
+                        output.Write(span);
+                    }
                 }
             }
             catch (OperationCanceledException)
